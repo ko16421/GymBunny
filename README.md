@@ -1,6 +1,6 @@
 # Gym Bunny
 
-A feel-good pixel-art gym companion. This repository contains the original interactive Gym Bunny prototype built in October 2026.
+A feel-good pixel-art gym companion.
 
 ## Run locally
 
