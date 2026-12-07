@@ -41,7 +41,6 @@ function render(){
   document.body.classList.toggle('progress-screen',view==='progress');
   document.querySelector('#navigation').innerHTML=[['today','home','Home'],['workout','dumbbell','Workout'],['routines','clipboard','Routines'],['progress','chart','Progress']].map(([id,i,label])=>`<a href="#${id}" data-nav="${id}" class="nav-item ${(view===id)?'active':''}" ${view===id?'aria-current="page"':''}>${icon(i,20)}<span>${label}</span></a>`).join('');
   main.innerHTML=(!storageAvailable?'<div class="storage-warning">Browser storage is unavailable. Changes will last only while this page is open.</div>':'')+({today:todayPage,routines:routinesPage,progress:progressPage,workout:state.session?workoutPage:workoutReadyPage}[view])();
-  if(view==='today'&&!checkInPrompted){checkInPrompted=true;queueMicrotask(()=>{if(view==='today'&&!modal.open)healthCheckInDialog();});}
   document.title=`${view==='workout'?'Workout':{today:'Today',routines:'My routines',progress:'My progress'}[view]} · Gym Bunny`;
 }
 function face(level){return `<img src="bunny-face-${level}.svg?v=compact" width="31" height="36" alt="" aria-hidden="true">`;}
